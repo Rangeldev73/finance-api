@@ -165,8 +165,8 @@ A API estará disponível em `http://localhost:8080`
 
 ```
 SPRING_PROFILES_ACTIVE=prod
-DB_URL=jdbc:postgresql://<host>.neon.tech/<db>?sslmode=require
-DB_USER=neondb_owner
+DB_URL=jdbc:postgresql://<host>.supabase.com:5432/postgres?sslmode=require
+DB_USER=<supabase_user>
 DB_PASSWORD=sua_senha
 JWT_SECRET=sua_chave_secreta
 INVITE_CODE=seu_codigo_de_convite
@@ -339,8 +339,8 @@ The API will be available at `http://localhost:8080`
 
 ```
 SPRING_PROFILES_ACTIVE=prod
-DB_URL=jdbc:postgresql://<host>.neon.tech/<db>?sslmode=require
-DB_USER=neondb_owner
+DB_URL=jdbc:postgresql://<host>.supabase.com:5432/postgres?sslmode=require
+DB_USER=<supabase_user>
 DB_PASSWORD=your_password
 JWT_SECRET=your_secret_key
 INVITE_CODE=your_invite_code
