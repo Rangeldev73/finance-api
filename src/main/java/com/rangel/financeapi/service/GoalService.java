@@ -20,8 +20,10 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.Month;
 import java.time.format.TextStyle;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -190,7 +192,7 @@ public class GoalService {
         int month = now.getMonthValue();
         int year = now.getYear();
 
-        String monthName = Month.of(month).getDisplayName(TextStyle.FULL, Locale.of("pt", "BR"));
+        String monthName = Month.of(month).getDisplayName(TextStyle.FULL, new Locale("pt", "BR"));
         String capitalizedMonthName = monthName.substring(0, 1).toUpperCase() + monthName.substring(1);
 
         BigDecimal defaultLimitAmount = new BigDecimal("300.00");
