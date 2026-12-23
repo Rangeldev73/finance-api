@@ -6,6 +6,7 @@ import com.rangel.financeapi.dto.GoalResponseDTO;
 import com.rangel.financeapi.model.Category;
 import com.rangel.financeapi.model.Goal;
 import com.rangel.financeapi.model.User;
+import com.rangel.financeapi.repository.CategoryPeriodSum;
 import com.rangel.financeapi.repository.CategoryRepository;
 import com.rangel.financeapi.repository.GoalRepository;
 import com.rangel.financeapi.repository.TransactionRepository;
@@ -85,8 +86,17 @@ public class GoalService {
 
         List<Goal> goals = goalRepository.findByUserId(user.getId());
 
+        // Single aggregated query instead of one query per Goal (fixes N+1).
+        List<CategoryPeriodSum> sums = transactionRepository.sumGroupedByUserCategoryAndPeriod(user.getId());
+        Map<String, BigDecimal> totalsByKey = new HashMap<>();
+        for (CategoryPeriodSum sum : sums) {
+            String key = sum.getCategoryId() + "-" + sum.getMonth() + "-" + sum.getYear();
+            totalsByKey.put(key, sum.getTotal());
+        }
+
         return goals.stream().map(goal -> {
-            BigDecimal current = transactionRepository.sumByUserAndCategoryAndPeriod(user.getId(), goal.getCategory().getId(), goal.getMonth(), goal.getYear());
+            String key = goal.getCategory().getId() + "-" + goal.getMonth() + "-" + goal.getYear();
+            BigDecimal current = totalsByKey.getOrDefault(key, BigDecimal.ZERO);
             boolean exceeded = current.compareTo(goal.getLimitAmount()) >= 0;
             return GoalResponseDTO.builder()
                     .id(goal.getId())
