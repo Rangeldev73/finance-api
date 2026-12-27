@@ -32,11 +32,11 @@ public interface TransactionRepository  extends JpaRepository<Transaction,  Long
 
     Page<Transaction> findByUserId(Long userId, Pageable pageable);
 
-    @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.user.id = :userId AND t.category.id = :categoryId AND MONTH(t.createdAt) = :month AND YEAR(t.createdAt) = :year")
+    @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.user.id = :userId AND t.type = com.rangel.financeapi.model.Type.EXPENSES AND t.category.id = :categoryId AND MONTH(t.createdAt) = :month AND YEAR(t.createdAt) = :year")
     BigDecimal sumByUserAndCategoryAndPeriod(@Param("userId") Long userId, @Param("categoryId") Long categoryId, @Param("month") int month, @Param("year") int year);
 
     @Query("SELECT t.category.id AS categoryId, MONTH(t.createdAt) AS month, YEAR(t.createdAt) AS year, COALESCE(SUM(t.amount), 0) AS total " +
-           "FROM Transaction t WHERE t.user.id = :userId AND t.category.id IS NOT NULL " +
+           "FROM Transaction t WHERE t.user.id = :userId AND t.type = com.rangel.financeapi.model.Type.EXPENSES AND t.category.id IS NOT NULL " +
            "GROUP BY t.category.id, MONTH(t.createdAt), YEAR(t.createdAt)")
     List<CategoryPeriodSum> sumGroupedByUserCategoryAndPeriod(@Param("userId") Long userId);
 
