@@ -18,6 +18,7 @@ services:
       DB_USER: postgres
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
+      INVITE_CODE: ${INVITE_CODE}
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/finance_db
     ports:
       - "8080:8080"
