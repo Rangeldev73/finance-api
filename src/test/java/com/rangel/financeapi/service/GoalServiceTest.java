@@ -5,6 +5,7 @@ import com.rangel.financeapi.dto.GoalResponseDTO;
 import com.rangel.financeapi.model.Category;
 import com.rangel.financeapi.model.Goal;
 import com.rangel.financeapi.model.User;
+import com.rangel.financeapi.repository.CategoryPeriodSum;
 import com.rangel.financeapi.repository.CategoryRepository;
 import com.rangel.financeapi.repository.GoalRepository;
 import com.rangel.financeapi.repository.TransactionRepository;
@@ -108,8 +109,14 @@ public class GoalServiceTest {
 
         when(userRepository.findByEmail(email)).thenReturn(Optional.of(user));
         when(goalRepository.findByUserId(1L)).thenReturn(List.of(goal));
-        when(transactionRepository.sumByUserAndCategoryAndPeriod(1L, 1L, 6, 2026))
-                .thenReturn(BigDecimal.valueOf(81.40));
+        CategoryPeriodSum sum = new CategoryPeriodSum() {
+            public Long getCategoryId() { return 1L; }
+            public int getMonth() { return 6; }
+            public int getYear() { return 2026; }
+            public BigDecimal getTotal() { return BigDecimal.valueOf(81.40); }
+        };
+        when(transactionRepository.sumGroupedByUserCategoryAndPeriod(1L))
+                .thenReturn(List.of(sum));
 
         List<GoalResponseDTO> response = goalService.getGoalsByUser(email);
 
